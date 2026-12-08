@@ -202,8 +202,8 @@ importers:
         specifier: ^17.15.0
         version: 17.15.0
       serverless:
-        specifier: ^4.47.0
-        version: 4.47.0
+        specifier: ^4.48.0
+        version: 4.48.0
 
 packages:
 
@@ -737,8 +737,8 @@ packages:
     resolution: {integrity: sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA==}
     engines: {node: '>=20'}
 
-  serverless@4.47.0:
-    resolution: {integrity: sha512-oTcIZdbQlJFgdHt25Mj8nN8cLAW74frCsT18OmjPIGDGOElM1gAScpPiXg0rQY50qniXd58GiO603b9nfNXCFg==}
+  serverless@4.48.0:
+    resolution: {integrity: sha512-F1FuxkZW4+hDJryZgbLe5eEcqw9ZBT0DG991SXvNsrnN8wRv2KkHvIeh7Wya7f9skfjOvyb97nwgq8a54GfKNQ==}
     engines: {node: '>=18.17.0'}
     hasBin: true
 
@@ -1396,7 +1396,7 @@ snapshots:
     dependencies:
       hookified: 2.2.0
 
-  serverless@4.47.0:
+  serverless@4.48.0:
     dependencies:
       undici: 6.29.1
 
