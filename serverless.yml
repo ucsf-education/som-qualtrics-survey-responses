@@ -57,9 +57,7 @@ functions:
         SV_29xEnB8p18Hteiq,
         SV_3CcjgGjPqc0GX8G,
         SV_eCMLUfqMD4QtP3o,
-        SV_eWJkCCTNDFl6Utg,
         SV_cuoeJeUS887lh8W,
-        SV_414lGArbaTrQ99z,
         SV_bPkLDafzevLpV8G,
         SV_cLT4SpYbPaOxXSK,
         SV_efgIdP3HKV02fSC,
@@ -83,7 +81,6 @@ functions:
         SV_08O6XEAHnYQcBtY,
         SV_cGy95oFZzXvHoQ6,
         SV_6SAeKQyZk2GX6qa,
-        SV_9SnRsYQtKKli8lw,
         SV_bd78shga9VIE2IC,
         SV_cBbADjvXvJZ0jfo,
         SV_3O8QLB9a2JEGBsq,
@@ -106,7 +103,6 @@ functions:
         SV_bkdwH6d7P6LqUEm,
         SV_8JlzNNEq76oEFqC,
         SV_6VC3lahlGQEnrZc,
-        SV_8BUSt73drJ8maVw,
         SV_8d036VzFSfn8KmG,
         SV_9MLdgxBti845kcS,
         SV_cMGzzGZ2aLWdpGK,
@@ -121,7 +117,10 @@ functions:
         SV_6nUSMV6D8Rhxm1E,
         SV_3sHXhURWPAxpvf0,
         SV_6u82kUYOaCm1bme,
-        SV_6MfZiaROZry7OcK
+        SV_6MfZiaROZry7OcK,
+        SV_6VTfSRtu9FH9qbs,
+        SV_4UVvdY2oDgOm6Db,
+        SV_39Osjbgcqr2eQS2
 
 # you can add CloudFormation resource templates here
 resources:
