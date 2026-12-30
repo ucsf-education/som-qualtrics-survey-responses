@@ -29,14 +29,6 @@ jobs:
           cache: pnpm
       - name: install dependencies hoisted for lambda
         run: pnpm install --node-linker=hoisted
-      - run: pnpm exec serverless package --stage dev
-      - uses: actions/upload-artifact@v7
-        with:
-          name: dev-som-qualtrics-survey-responses.zip
-          path: ./.serverless/som-qualtrics-survey-responses.zip
-          if-no-files-found: error
-          retention-days: 3
-          compression-level: 0
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ARN }}
@@ -45,6 +37,14 @@ jobs:
           role-duration-seconds: 900
           role-session-name: deploy-pr-${{ github.run_id }}-${{ github.run_attempt }}
           unset-current-credentials: true
+      - run: pnpm exec serverless package --stage dev
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dev-som-qualtrics-survey-responses.zip
+          path: ./.serverless/som-qualtrics-survey-responses.zip
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
       - run: pnpm exec serverless deploy --stage dev --package ./.serverless --conceal --verbose
 
   comment:
