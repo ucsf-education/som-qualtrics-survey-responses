@@ -11,9 +11,10 @@ jobs:
   deploy:
     name: Deploy PR Preview
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       SERVERLESS_ACCESS_KEY: ${{ secrets.SERVERLESS_ACCESS_KEY }}
     if: contains(github.event.pull_request.labels.*.name, 'safe to deploy')
     steps:
@@ -36,6 +37,14 @@ jobs:
           if-no-files-found: error
           retention-days: 3
           compression-level: 0
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ARN }}
+          aws-region: ${{ vars.AWS_DEPLOY_REGION }}
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          role-duration-seconds: 900
+          role-session-name: deploy-pr-${{ github.run_id }}-${{ github.run_attempt }}
+          unset-current-credentials: true
       - run: pnpm exec serverless deploy --stage dev --package ./.serverless --conceal --verbose
 
   comment:
